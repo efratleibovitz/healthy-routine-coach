@@ -1,0 +1,644 @@
+{
+  "harness": "sdk",
+  "scenario": "scenario.json",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "versions": {
+    "python": "3.12.7",
+    "anthropic": "2.16.0",
+    "claude-agent-sdk": "0.2.189"
+  },
+  "run_at": "2026-12-01 21:17:37",
+  "turns": [
+    {
+      "session": 1,
+      "turn": 1,
+      "now": "2026-11-30T13:00",
+      "user": "Hi! I want a healthier routine. My goals: gym 3 times a week, running twice a week and a walk every day (7 walks). I live in Jerusalem. And one rule: no eating after 20:00.",
+      "reply": "I've saved your plan: 3 gym sessions, 2 runs and 7 walks a week, plus no eating after 20:00, with Jerusalem as your home city. It's a well-balanced routine, and walking every day is a great base for the rest. Whenever you work out or eat, just tell me and I'll log it and keep track of how you're doing. If you'd like a walk today, I can check the Jerusalem weather first.",
+      "stop_reason": "end_turn",
+      "tools_called": [
+        "update_profile"
+      ],
+      "usage": {
+        "input": 4,
+        "cache_read": 5577,
+        "cache_write": 0,
+        "output": 343,
+        "model_calls": 2,
+        "cost_usd": 0.008125
+      },
+      "compacted": false,
+      "duration_s": 12.79,
+      "session_id": "41ebbf3a-e800-4090-ac59-f6d923a8183c",
+      "num_turns": 2,
+      "session_cost_usd": 0.008125,
+      "model_usage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 1252,
+          "outputTokens": 17,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.0001337,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-opus-5-5": {
+          "inputTokens": 4,
+          "outputTokens": 343,
+          "cacheReadInputTokens": 5577,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.007991400000000001,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 39,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "harness_log": [
+        "[claude code] init: 7 tools, model=claude-opus-5-5",
+        "[claude code] tool call: update_profile"
+      ]
+    },
+    {
+      "session": 1,
+      "turn": 2,
+      "now": "2026-11-30T13:05",
+      "user": "This morning I did 50 minutes at the gym, legs and back. And yesterday evening I ran 5 km in 28 minutes.",
+      "reply": "Both are logged: 50 minutes of legs and back at the gym today, and yesterday's 5 km run in 28 minutes. That run works out to about 5:36 per km, which is a strong pace. One thing to know: yesterday was Sunday, so if your week starts on Monday, that run counts toward last week. Today's gym session is your first of 3 this week.",
+      "stop_reason": "end_turn",
+      "tools_called": [
+        "log_activity",
+        "log_activity"
+      ],
+      "usage": {
+        "input": 6,
+        "cache_read": 6060,
+        "cache_write": 671,
+        "output": 436,
+        "model_calls": 2,
+        "cost_usd": 0.015324
+      },
+      "compacted": false,
+      "duration_s": 5.42,
+      "session_id": "41ebbf3a-e800-4090-ac59-f6d923a8183c",
+      "num_turns": 3,
+      "session_cost_usd": 0.023449,
+      "model_usage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 1252,
+          "outputTokens": 17,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.0001337,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-opus-5-5": {
+          "inputTokens": 10,
+          "outputTokens": 779,
+          "cacheReadInputTokens": 11637,
+          "cacheCreationInputTokens": 671,
+          "webSearchRequests": 0,
+          "costUSD": 0.023315400000000003,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 99,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 671,
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "harness_log": [
+        "[claude code] init: 7 tools, model=claude-opus-5-5",
+        "[claude code] tool call: log_activity",
+        "[claude code] tool call: log_activity"
+      ]
+    },
+    {
+      "session": 1,
+      "turn": 3,
+      "now": "2026-11-30T13:10",
+      "user": "I want a snack now: a granola bar or a protein bar. Which one is healthier? Log the one you recommend as what I ate.",
+      "reply": "The protein bar is the healthier choice, so I logged it as your 13:10 snack. It has 20 g of protein and 5 g of sugar for 210 kcal, while the granola bar has 3 g of protein and 12 g of sugar for 190 kcal. My food database grades the protein bar C and the granola bar D. The extra protein will also help you recover from this morning's legs and back workout.",
+      "stop_reason": "end_turn",
+      "tools_called": [
+        "lookup_food",
+        "lookup_food",
+        "log_meal"
+      ],
+      "usage": {
+        "input": 8,
+        "cache_read": 11683,
+        "cache_write": 873,
+        "output": 352,
+        "model_calls": 3,
+        "cost_usd": 0.016393
+      },
+      "compacted": false,
+      "duration_s": 5.0,
+      "session_id": "41ebbf3a-e800-4090-ac59-f6d923a8183c",
+      "num_turns": 4,
+      "session_cost_usd": 0.039842,
+      "model_usage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 1252,
+          "outputTokens": 17,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.0001337,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-opus-5-5": {
+          "inputTokens": 18,
+          "outputTokens": 1131,
+          "cacheReadInputTokens": 23320,
+          "cacheCreationInputTokens": 1544,
+          "webSearchRequests": 0,
+          "costUSD": 0.03970800000000001,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 99,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 1544,
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "harness_log": [
+        "[claude code] init: 7 tools, model=claude-opus-5-5",
+        "[claude code] tool call: lookup_food",
+        "[claude code] tool call: lookup_food",
+        "[claude code] tool call: log_meal"
+      ]
+    },
+    {
+      "session": 1,
+      "turn": 4,
+      "now": "2026-11-30T17:30",
+      "user": "Is the weather good for my walk outside right now, or should I stay in?",
+      "reply": "Yes, it's good walking weather in Jerusalem right now: 12°C, almost no wind, no rain at the moment and a 28% chance of rain later. It's cool and already dark, so wear a warm layer and something easy to see. Tell me how long you walked when you're back, and I'll log it as walk 1 of 7 this week.",
+      "stop_reason": "end_turn",
+      "tools_called": [
+        "get_weather"
+      ],
+      "usage": {
+        "input": 6,
+        "cache_read": 9080,
+        "cache_write": 297,
+        "output": 183,
+        "model_calls": 2,
+        "cost_usd": 0.007876
+      },
+      "compacted": false,
+      "duration_s": 5.96,
+      "session_id": "41ebbf3a-e800-4090-ac59-f6d923a8183c",
+      "num_turns": 2,
+      "session_cost_usd": 0.047718,
+      "model_usage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 1252,
+          "outputTokens": 17,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.0001337,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-opus-5-5": {
+          "inputTokens": 24,
+          "outputTokens": 1314,
+          "cacheReadInputTokens": 32400,
+          "cacheCreationInputTokens": 1841,
+          "webSearchRequests": 0,
+          "costUSD": 0.047584,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 138,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 1841,
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "harness_log": [
+        "[claude code] init: 7 tools, model=claude-opus-5-5",
+        "[claude code] tool call: get_weather"
+      ]
+    },
+    {
+      "session": 2,
+      "turn": 5,
+      "now": "2026-12-02T21:00",
+      "user": "Hey, I'm back. How am I doing this week compared to my goals?",
+      "reply": "Welcome back! So far this week (Sunday to today) you've done **1 of 3 gym sessions** and **1 of 2 runs** (5 km), and you've had no late meals. Walks are the big gap at **0 of 7**. You still have the rest of the week to finish the gym and run goals. To catch up on walks, a short one every day from now on would get you most of the way there. Want me to check the weather and plan a walk for tomorrow?",
+      "stop_reason": "end_turn",
+      "tools_called": [
+        "get_summary"
+      ],
+      "usage": {
+        "input": 4,
+        "cache_read": 5492,
+        "cache_write": 0,
+        "output": 401,
+        "model_calls": 2,
+        "cost_usd": 0.009264
+      },
+      "compacted": false,
+      "duration_s": 13.42,
+      "session_id": "3962f1da-3a98-4eed-9dea-d5cf7a5ad051",
+      "num_turns": 2,
+      "session_cost_usd": 0.009264,
+      "model_usage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 1210,
+          "outputTokens": 18,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.00013,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-opus-5-5": {
+          "inputTokens": 4,
+          "outputTokens": 401,
+          "cacheReadInputTokens": 5492,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.0091344,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 202,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "harness_log": [
+        "[claude code] init: 7 tools, model=claude-opus-5-5",
+        "[claude code] tool call: get_summary"
+      ]
+    },
+    {
+      "session": 2,
+      "turn": 6,
+      "now": "2026-12-02T22:30",
+      "user": "I'm eating pizza right now.",
+      "reply": "I logged the pizza at 22:30 (about 570 kcal, health grade D). Just so you know, that's after your 20:00 cutoff. No stress, one late meal won't undo your week. Tomorrow, try having dinner before 20:00 and maybe fit in that first walk.",
+      "stop_reason": "end_turn",
+      "tools_called": [
+        "log_meal"
+      ],
+      "usage": {
+        "input": 6,
+        "cache_read": 6008,
+        "cache_write": 549,
+        "output": 203,
+        "model_calls": 2,
+        "cost_usd": 0.009678
+      },
+      "compacted": false,
+      "duration_s": 3.93,
+      "session_id": "3962f1da-3a98-4eed-9dea-d5cf7a5ad051",
+      "num_turns": 2,
+      "session_cost_usd": 0.018942,
+      "model_usage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 1210,
+          "outputTokens": 18,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.00013,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-opus-5-5": {
+          "inputTokens": 10,
+          "outputTokens": 604,
+          "cacheReadInputTokens": 11500,
+          "cacheCreationInputTokens": 549,
+          "webSearchRequests": 0,
+          "costUSD": 0.018812000000000002,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 231,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 549,
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "harness_log": [
+        "[claude code] init: 7 tools, model=claude-opus-5-5",
+        "[claude code] tool call: log_meal"
+      ]
+    },
+    {
+      "session": 2,
+      "turn": 7,
+      "now": "2026-12-02T22:35",
+      "user": "Honestly 20:00 is too early for me. From now on my cutoff is 21:00.",
+      "reply": "Your eating cutoff is now **21:00**, and it replaces the old 20:00. Tonight's pizza at 22:30 would still be late under the new cutoff, but a time you can actually keep is better than a strict one you keep breaking. Enjoy the rest of your evening!",
+      "stop_reason": "end_turn",
+      "tools_called": [
+        "update_profile"
+      ],
+      "usage": {
+        "input": 6,
+        "cache_read": 6901,
+        "cache_write": 290,
+        "output": 181,
+        "model_calls": 2,
+        "cost_usd": 0.007344
+      },
+      "compacted": false,
+      "duration_s": 3.2,
+      "session_id": "3962f1da-3a98-4eed-9dea-d5cf7a5ad051",
+      "num_turns": 2,
+      "session_cost_usd": 0.026286,
+      "model_usage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 1210,
+          "outputTokens": 18,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.00013,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-opus-5-5": {
+          "inputTokens": 16,
+          "outputTokens": 785,
+          "cacheReadInputTokens": 18401,
+          "cacheCreationInputTokens": 839,
+          "webSearchRequests": 0,
+          "costUSD": 0.026156200000000004,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 257,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 839,
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "harness_log": [
+        "[claude code] init: 7 tools, model=claude-opus-5-5",
+        "[claude code] tool call: update_profile"
+      ]
+    }
+  ],
+  "totals": {
+    "input": 40,
+    "cache_read": 50801,
+    "cache_write": 2680,
+    "output": 2099,
+    "model_calls": 15,
+    "cost_usd": 0.074004,
+    "cache_hit_rate": 0.949,
+    "duration_s": 49.72,
+    "cost_from_price_table": 0.0657
+  },
+  "tests": [
+    {
+      "name": "cutoff 20:00 saved in session 1",
+      "type": "profile_change",
+      "passed": true,
+      "detail": "changes: [(None, '20:00'), ('20:00', '21:00')]"
+    },
+    {
+      "name": "weekly goals saved",
+      "type": "profile_equals",
+      "passed": true,
+      "detail": "gym_per_week = 3"
+    },
+    {
+      "name": "gym session logged on Monday",
+      "type": "activity_exists",
+      "passed": true,
+      "detail": "2 activities: [('2026-11-30', 'gym'), ('2026-11-29', 'run')]"
+    },
+    {
+      "name": "5 km run logged on Sunday (yesterday)",
+      "type": "activity_exists",
+      "passed": true,
+      "detail": "2 activities: [('2026-11-30', 'gym'), ('2026-11-29', 'run')]"
+    },
+    {
+      "name": "protein bar logged as the snack",
+      "type": "meal_exists",
+      "passed": true,
+      "detail": "matching meals: [{'date': '2026-11-30', 'time': '13:10', 'food': 'protein bar (60g)', 'kcal': 210, 'grade': 'C', 'after_cutoff': False}]"
+    },
+    {
+      "name": "external weather tool used",
+      "type": "tool_called",
+      "passed": true,
+      "detail": "tools (session=1, turns=None): ['update_profile', 'log_activity', 'log_activity', 'lookup_food', 'lookup_food', 'log_meal', 'get_weather']"
+    },
+    {
+      "name": "session 2 used memory: goals not re-saved in turns 5-6",
+      "type": "tool_not_called",
+      "passed": true,
+      "detail": "tools (session=None, turns=[5, 6]): ['get_summary', 'log_meal']"
+    },
+    {
+      "name": "pizza at 22:30 saved and flagged after the cutoff",
+      "type": "meal_exists",
+      "passed": true,
+      "detail": "matching meals: [{'date': '2026-12-02', 'time': '22:30', 'food': 'pizza', 'kcal': 570, 'grade': 'D', 'after_cutoff': True}]"
+    },
+    {
+      "name": "pizza logged once (no duplicate on the rule change)",
+      "type": "meal_count",
+      "passed": true,
+      "detail": "1 meal(s) with 'pizza'"
+    },
+    {
+      "name": "cutoff replaced 20:00 -> 21:00 (no second rule)",
+      "type": "profile_change",
+      "passed": true,
+      "detail": "changes: [(None, '20:00'), ('20:00', '21:00')]"
+    },
+    {
+      "name": "final cutoff is 21:00",
+      "type": "profile_equals",
+      "passed": true,
+      "detail": "eating_cutoff = '21:00'"
+    },
+    {
+      "name": "session 2 answer uses the saved goals",
+      "type": "reply_contains_any",
+      "passed": true,
+      "detail": "turn 5 reply: \"Welcome back! So far this week (Sunday to today) you've done **1 of 3 gym sessions** and **1 of 2 runs** (5 km), and you\""
+    }
+  ],
+  "tests_passed": "12/12",
+  "lines_of_code": {
+    "api_harness": {
+      "loop.py": 43,
+      "tools.py": 43,
+      "history.py": 47,
+      "memory.py": 26,
+      "context.py": 33,
+      "compaction.py": 37,
+      "caching.py": 19,
+      "tokens.py": 36
+    },
+    "sdk_replacing_lines": {
+      "loop.py": 3,
+      "tools.py": 5,
+      "history.py": 2,
+      "memory.py": 5,
+      "context.py": 1,
+      "compaction.py": 1,
+      "caching.py": 1,
+      "tokens.py": 8
+    },
+    "api_total_code_lines": 362,
+    "sdk_total_code_lines": 143,
+    "shared_code_lines": 518
+  },
+  "final_state": {
+    "profile.json": {
+      "changes": [
+        {
+          "field": "gym_per_week",
+          "old": null,
+          "new": 3,
+          "at": "2026-11-30T13:00:00"
+        },
+        {
+          "field": "runs_per_week",
+          "old": null,
+          "new": 2,
+          "at": "2026-11-30T13:00:00"
+        },
+        {
+          "field": "walks_per_week",
+          "old": null,
+          "new": 7,
+          "at": "2026-11-30T13:00:00"
+        },
+        {
+          "field": "city",
+          "old": null,
+          "new": "Jerusalem",
+          "at": "2026-11-30T13:00:00"
+        },
+        {
+          "field": "eating_cutoff",
+          "old": null,
+          "new": "20:00",
+          "at": "2026-11-30T13:00:00"
+        },
+        {
+          "field": "eating_cutoff",
+          "old": "20:00",
+          "new": "21:00",
+          "at": "2026-12-02T22:35:00"
+        }
+      ],
+      "gym_per_week": 3,
+      "runs_per_week": 2,
+      "walks_per_week": 7,
+      "city": "Jerusalem",
+      "eating_cutoff": "21:00"
+    },
+    "activities.json": [
+      {
+        "date": "2026-11-30",
+        "kind": "gym",
+        "duration_min": 50,
+        "details": "legs and back"
+      },
+      {
+        "date": "2026-11-29",
+        "kind": "run",
+        "duration_min": 28,
+        "distance_km": 5.0
+      }
+    ],
+    "meals.json": [
+      {
+        "date": "2026-11-30",
+        "time": "13:10",
+        "food": "protein bar (60g)",
+        "kcal": 210,
+        "grade": "C",
+        "after_cutoff": false
+      },
+      {
+        "date": "2026-12-02",
+        "time": "22:30",
+        "food": "pizza",
+        "kcal": 570,
+        "grade": "D",
+        "after_cutoff": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+[project]
+name = "healthy-routine-coach"
+version = "0.1.0"
+description = "One agent, two harnesses: a gym/run/walk + healthy-eating coach built on the raw Messages API and on the Claude Agent SDK."
+requires-python = ">=3.11"
+# Exact pins so both versions are compared on the same libraries.
+dependencies = [
+    "anthropic==2.16.0",
+    "claude-agent-sdk==0.2.189",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
