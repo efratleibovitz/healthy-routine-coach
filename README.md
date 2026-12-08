@@ -11,8 +11,9 @@ API/           main.py  agent.py  harness/{loop,tools,history,memory,context,com
 SDK/           main.py  agent.py  tools.py          (lines marked  # replaces: <file>)
 tests/         offline tests with a fake client (no API key, no network)
 scenario.json  7 turns, 2 sessions, 12 pass/fail checks
-results/       api.json  sdk.json
+results/       api.json  sdk.json  api-offline.json (API harness, scripted fake model)
 compare.py     writes the comparison tables into REPORT.md
+run_offline.py the whole scenario through the API harness with a fake model (no key, no cost)
 ```
 
 ## Setup (Windows, Python 3.12)
@@ -37,6 +38,9 @@ Versions are pinned in `requirements.lock.txt` (anthropic 2.16.0, claude-agent-s
 $env:ANTHROPIC_API_KEY = "sk-ant-..."
 .venv\Scripts\python API/main.py --scenario scenario.json --out results/api.json
 Remove-Item Env:ANTHROPIC_API_KEY
+
+# API harness on the whole scenario with a scripted fake model: no key, no cost
+.venv\Scripts\python run_offline.py
 
 # update the tables in REPORT.md
 .venv\Scripts\python compare.py

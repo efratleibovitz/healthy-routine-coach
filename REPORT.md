@@ -22,6 +22,8 @@ The one-week world of the scenario starts on Sunday (Israeli week). Session 1 is
 
 Produced by `python API/main.py --scenario scenario.json --out results/api.json`, `python SDK/main.py --scenario scenario.json --out results/sdk.json` and `python compare.py`.
 
+> **The API version was not run against the live model**, for cost reasons and with the lecturer's approval. So the API columns below say _not run yet_. Section 2b gives what *was* done instead: the full scenario through the API harness with a scripted fake model (real, reproducible, 12/12 checks), and an **estimate** of the live API numbers, labelled as such. To fill the real columns: `python API/main.py --scenario scenario.json --out results/api.json`, then `python compare.py`.
+
 <!-- TABLES:START -->
 ### Totals (scenario: 7 turns, 2 sessions)
 
@@ -91,6 +93,45 @@ Model `claude-opus-5-5`, effort `medium`, anthropic 2.16.0, claude-agent-sdk 0.2
 
 The 12 checks are in `scenario.json`. 9 check the **saved state** (profile, change log, activities, meals), 2 check which tools ran (the external tool was used; session 2 did not re-save the goals), and only 1 checks the reply text. The 24 offline tests (`pytest`, fake client, no key) are separate from these.
 
+## 2b. The API side without a live run
+
+### What was run: the whole scenario through the API harness, offline
+
+`python run_offline.py` runs all 7 turns of `scenario.json` through the real API harness (`API/agent.py` and the 8 files in `API/harness/`), with the same runner as the live runs: clean data folder, a **fresh agent instance in session 2**, the clock set per turn, and the tools really writing to disk. Only the model is replaced: a scripted fake (`tests/fakes.py`) returns the tool calls a correct model would make, and the weather API is stubbed.
+
+Result (`results/api-offline.json`): **12/12 checks passed**, 15 model calls, the same tool sequence as the SDK run.
+
+| What it proves | What it does not prove |
+|---|---|
+| The loop runs tools until `end_turn` and returns all results in one message | That the real model chooses these tool calls |
+| Memory written in session 1 is read by a fresh agent in session 2 | Real token counts, cache hits or cost |
+| The state-based checks pass on what the harness saved | Real answer quality |
+
+Token and cost fields are left out of that file on purpose: the fake reports placeholder usage, not measurements.
+
+### Estimate of the live API run (not measured)
+
+Derived from the measured SDK run. Assumptions:
+
+- Same model calls and tool sequence as the SDK (15 calls), as in the offline run.
+- The API prompt is smaller by Claude Code's overhead, about **1,700 tokens per call** (section 3). Our own system prompt plus the 7 tool definitions are 3,590 characters, about 1,000 tokens.
+- Same output tokens as the SDK (same model, effort, system prompt and tools).
+- **No compaction.** The largest SDK prompt was about 5,000 tokens per call. Without the overhead, the API prompt stays near 3,000, well under the 8,000 threshold.
+- No hidden Haiku call.
+- Caching works: the minimum cacheable prefix on Opus 5.5 is 512 tokens, below our ~1,000-token prefix.
+
+| Metric | SDK (measured) | API (estimated) |
+|---|---:|---:|
+| Model calls | 15 | 15 |
+| Prompt tokens in total | 53,521 | ≈ 28,000 |
+| Output tokens | 2,099 | ≈ 2,100 |
+| Compaction calls | 0 | 0 |
+| Cost from the price table | $0.0657 | ≈ $0.061–0.066 |
+
+The range comes from cache writes. A cold first run writes the ~1,000-token prefix once more than the SDK run did, whose prefix was still warm from an earlier run.
+
+**What the estimate says:** the API sends about half the prompt tokens, but the cost is almost the same. Most of those extra SDK tokens are cache reads at $0.20 per million, while output at $20 per million is about 64% of the bill and is the same in both versions. Real output length varies from run to run, so the live numbers could differ by a few cents either way.
+
 ## 3. Where did the SDK use more tokens, and where fewer? Why?
 
 **More: a bigger fixed prompt on every call.** Our system prompt plus the 7 tool definitions are about 1,000 tokens. In the SDK run, the first model call of each session already read about **2,750–2,800 prompt tokens**, so Claude Code adds roughly **1,700 tokens per call**. That covers its wrapper around the system prompt, environment details, the `CLAUDE.md` memory as a reminder, and the MCP tool naming (`mcp__coach__...`). This happens even with a custom system prompt and with every built-in tool turned off (the init message listed exactly 7 tools). The API harness sends only what `caching.py` and `context.py` put there.
@@ -99,7 +140,7 @@ The 12 checks are in `scenario.json`. 9 check the **saved state** (profile, chan
 
 **Fewer: caching and cheap re-reads.** Claude Code places cache points automatically, and the SDK run read **95% of its prompt tokens from the cache**. At Opus 5.5 prices a cache read costs 5% of normal input, so the larger fixed prompt costs much less than its size suggests. The API harness gets the same effect only because `caching.py` sets two cache points and the rest of the harness keeps the prefix stable: frozen system prompt, same tool order, append-only history.
 
-**Different: compaction.** The API harness compacts at 8,000 prompt tokens (a low threshold, so the mechanism shows up in a short scenario). That costs one extra summary call, then makes later calls smaller. Claude Code compacts automatically only near the context limit, so it never compacted in this scenario.
+**Different: compaction.** The API harness compacts at 8,000 prompt tokens. When it does, that costs one extra summary call, then makes later calls smaller. In this scenario it most likely would not trigger: the API prompt is estimated at about 3,000 tokens per call (section 2b), and session 2 starts fresh. The mechanism is shown by the offline test `test_compaction_replaces_history_with_one_summary`, and a lower `COACH_COMPACT_AT` makes it fire in a live run. Claude Code compacts automatically only near the context limit, so it never compacted in this scenario.
 
 _Note: Claude Code also cached across runs. The first SDK run wrote 6,624 cache tokens; a second run a few minutes later wrote only 2,680, because the server-side cache was still warm. The data folder starts clean every run, but the prompt cache on Anthropic's servers can't be cleared by the client, so cache numbers depend on how recently the same prefix was sent. Keep that in mind when comparing the cache write column._
 
@@ -120,9 +161,7 @@ All 8 harness files became a handful of tagged lines (see the lines-of-code tabl
 
 ## 6. Which version would I choose for this agent, and why?
 
-_(to be confirmed against the final API numbers)_
-
-For **this** agent (a personal coach I use myself, with a few short turns a day), I would choose the **SDK**. It's far less code to own, it runs on my Claude Code login, caching works out of the box, and the tests show the same behavior on the saved state. Its extra cost (about 1,700 tokens per call, mostly read from cache, plus a tiny Haiku call) is very small for one user.
+For **this** agent (a personal coach I use myself, with a few short turns a day), I would choose the **SDK**. It's far less code to own (26 tagged lines against 284), it runs on my Claude Code login, and caching works out of the box. Both versions pass the same 12 state-based checks (the SDK live, the API harness offline). Its extra cost is very small for one user: about 1,700 tokens per call, mostly read from cache, plus a tiny Haiku call. By the estimate in section 2b, the total cost is almost the same as the API's, because output tokens dominate the bill.
 
 I would switch to the **API** version if the coach became a product for many users. There, exact per-call cost, full control over what enters the context, my own compaction rules and no hidden calls would matter more than the saved code. That control is what `API/harness/` gives.
 
